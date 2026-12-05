@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f5f7ff">
+  <title>MemoMind — Your thoughts, organized</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#"><span class="brand-mark">M</span><span>MemoMind<small>YOUR SPACE, YOUR IDEAS</small></span></a>
+      <button class="new-note" id="newNoteBtn">＋ <span>New note</span></button>
+      <p class="nav-label">WORKSPACE</p>
+      <button class="nav-item active" data-filter="all"><span>▦</span> All notes <b id="allCount">0</b></button>
+      <button class="nav-item" data-filter="pinned"><span>✦</span> Pinned</button>
+      <button class="nav-item" data-filter="reminders"><span>◷</span> With reminders</button>
+      <p class="nav-label">YOUR COLLECTIONS</p>
+      <div class="collections">
+        <button class="nav-item" data-filter="Ideas"><span class="dot purple"></span> Ideas</button>
+        <button class="nav-item" data-filter="Study"><span class="dot blue"></span> Study</button>
+        <button class="nav-item" data-filter="Personal"><span class="dot green"></span> Personal</button>
+        <button class="nav-item" data-filter="Work"><span class="dot orange"></span> Work</button>
+      </div>
+      <div class="sidebar-bottom">
+        <div class="tip"><span>✧</span><strong>A little thought can become a big idea.</strong><small>Capture it before it disappears.</small></div>
+        <div class="profile"><div class="avatar">M</div><div><strong>My Memo Space</strong><small>Stored on this device</small></div></div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div><p class="eyebrow">YOUR PERSONAL WORKSPACE</p><h1 id="pageTitle">All notes</h1><p class="subtitle">A calm place to collect everything on your mind.</p></div>
+        <div class="top-actions"><button class="icon-btn" id="themeBtn" title="Toggle theme">☼</button><button class="primary-btn" id="topNewBtn">＋ Create note</button></div>
+      </header>
+
+      <section class="toolbar">
+        <label class="search"><span>⌕</span><input id="searchInput" type="search" placeholder="Search your notes..."><kbd>⌘ K</kbd></label>
+        <select id="sortSelect" aria-label="Sort notes"><option value="updated">Recently updated</option><option value="created">Recently created</option><option value="az">A to Z</option></select>
+      </section>
+
+      <section class="stats">
+        <div class="stat-card"><span class="stat-icon lavender">▤</span><div><strong id="statTotal">0</strong><small>Total notes</small></div></div>
+        <div class="stat-card"><span class="stat-icon yellow">✦</span><div><strong id="statPinned">0</strong><small>Pinned notes</small></div></div>
+        <div class="stat-card"><span class="stat-icon mint">◷</span><div><strong id="statReminders">0</strong><small>Reminders</small></div></div>
+      </section>
+
+      <section class="notes-heading"><div><h2 id="sectionTitle">Your notes</h2><p id="resultText">Your ideas, all in one place</p></div><button class="text-btn" id="clearSearchBtn">Clear search</button></section>
+      <section class="notes-grid" id="notesGrid" aria-live="polite"></section>
+      <div class="empty-state hidden" id="emptyState"><div class="empty-icon">✧</div><h3>No notes found</h3><p>Try another search or create a fresh note.</p><button class="primary-btn" id="emptyNewBtn">＋ Create your first note</button></div>
+      <footer>Made for your thoughts <span>✦</span> MemoMind</footer>
+    </main>
+  </div>
+
+  <dialog id="noteDialog">
+    <form id="noteForm" method="dialog" class="note-form">
+      <div class="modal-top"><div><p class="eyebrow">CAPTURE A THOUGHT</p><h2 id="dialogTitle">Create a note</h2></div><button type="button" class="icon-btn" id="closeDialog" aria-label="Close">×</button></div>
+      <input type="hidden" id="noteId">
+      <label>Title<input id="noteTitle" maxlength="90" placeholder="Give your note a title..." required></label>
+      <label>Your thoughts<textarea id="noteBody" rows="7" placeholder="Start writing here..." required></textarea></label>
+      <div class="form-row">
+        <label>Collection<select id="noteCategory"><option>Ideas</option><option>Study</option><option>Personal</option><option>Work</option></select></label>
+        <label>Reminder date<input id="noteReminder" type="date"></label>
+      </div>
+      <div class="modal-actions"><button type="button" class="secondary-btn" id="cancelDialog">Cancel</button><button type="submit" class="primary-btn">Save note</button></div>
+    </form>
+  </dialog>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="script.js"></script>
+</body>
+</html>
